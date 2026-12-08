@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AgentQuest Passport</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1024px; height: 1024px; overflow: hidden; }
+  body {
+    position: relative;
+    background: #0F1026;
+    font-family: "DejaVu Sans", "Liberation Sans", Arial, Helvetica, sans-serif;
+  }
+  .card {
+    position: absolute; left: 24px; top: 24px; width: 976px; height: 976px;
+    background: #FFF8EC; border: 2px solid #E7DCC3; border-radius: 40px;
+  }
+  .stitch {
+    position: absolute; left: 42px; top: 42px; width: 940px; height: 940px;
+    border: 2px dashed #C7B98A; border-radius: 30px; pointer-events: none;
+  }
+  .logo {
+    position: absolute; left: 64px; top: 44px; width: 56px; height: 56px;
+    background: #6366F1; border-radius: 14px; color: #FFFFFF;
+    font-size: 24px; font-weight: 800; line-height: 56px; text-align: center;
+  }
+  .title-block { position: absolute; left: 140px; top: 40px; width: 560px; }
+  .title {
+    font-size: 40px; font-weight: 800; letter-spacing: 1px;
+    color: #171735; line-height: 44px; white-space: nowrap;
+  }
+  .subtitle { font-size: 24px; font-weight: 500; color: #6B6455; line-height: 30px; }
+  .header-right { position: absolute; left: 724px; top: 44px; width: 236px; text-align: right; }
+  .chain {
+    font-size: 24px; font-weight: 800; letter-spacing: 3px;
+    color: #4F46E5; line-height: 30px;
+  }
+  .header-sub { font-size: 22px; font-weight: 600; color: #6B6455; line-height: 28px; }
+
+  .badge-panel {
+    position: absolute; left: 64px; top: 136px; width: 480px; height: 352px;
+    background: #6366F1; border-radius: 28px; overflow: hidden;
+    padding: 28px 24px; text-align: center;
+  }
+  .ring {
+    position: absolute; border: 2px solid rgba(255,255,255,0.14);
+    border-radius: 50%; pointer-events: none;
+  }
+  .ring-a { width: 180px; height: 180px; left: 380px; top: -120px; }
+  .ring-b { width: 280px; height: 280px; left: 330px; top: -170px; }
+  .badge-stack { position: relative; }
+  .badge-eyebrow {
+    font-size: 30px; font-weight: 700; letter-spacing: 5px;
+    color: #C7D2FE; line-height: 36px;
+  }
+  .badge-name {
+    font-size: 44px; font-weight: 800; color: #FFFFFF;
+    line-height: 52px; margin-top: 6px;
+  }
+  .badge-divider {
+    width: 64px; height: 4px; border-radius: 2px; background: #FFC24B;
+    margin: 10px auto;
+  }
+  .badge-label {
+    font-size: 24px; font-weight: 700; letter-spacing: 6px;
+    color: #C7D2FE; line-height: 30px;
+  }
+  .badge-id {
+    font-size: 108px; font-weight: 800; color: #FFFFFF; line-height: 1.0;
+    font-variant-numeric: tabular-nums;
+  }
+  .badge-footer {
+    font-size: 22px; font-weight: 600; color: #E0E7FF;
+    line-height: 28px; margin-top: 10px;
+  }
+
+  .streak-panel {
+    position: absolute; left: 568px; top: 136px; width: 392px; height: 352px;
+    background: #171735; border-radius: 28px;
+    padding: 26px 24px 24px 24px; text-align: center;
+  }
+  .streak-label {
+    font-size: 26px; font-weight: 700; letter-spacing: 3px;
+    color: #FFF3D6; line-height: 32px;
+  }
+  .numeral-row {
+    height: 166px; display: flex; flex-direction: row;
+    justify-content: center; align-items: baseline;
+  }
+  .numeral {
+    width: 130px; text-align: center; font-size: 176px; font-weight: 800;
+    color: #FFC24B; line-height: 0.95; font-variant-numeric: tabular-nums;
+  }
+  .unit {
+    width: 96px; text-align: left; font-size: 30px; font-weight: 800;
+    letter-spacing: 2px; color: #FFC24B; line-height: 36px;
+  }
+  .streak-divider {
+    height: 2px; background: rgba(255,243,214,0.18); margin: 4px 0;
+  }
+  .streak-row {
+    height: 44px; display: flex; flex-direction: row;
+    justify-content: space-between; align-items: center;
+  }
+  .row-label {
+    flex: 0 0 auto; white-space: nowrap;
+    font-size: 24px; font-weight: 600; color: #E8E2D0; line-height: 32px;
+  }
+  .total-value {
+    width: 56px; text-align: right; font-size: 36px; font-weight: 800;
+    color: #FFFFFF; line-height: 40px; font-variant-numeric: tabular-nums;
+  }
+  .pill {
+    flex: 0 0 auto; white-space: nowrap;
+    width: 132px; height: 38px; border-radius: 19px; text-align: center;
+    font-size: 20px; font-weight: 800; letter-spacing: 0.5px; line-height: 38px;
+    background: #FEF3C7; color: #92400E;
+  }
+
+  .wallet-panel {
+    position: absolute; left: 64px; top: 512px; width: 896px; height: 80px;
+    background: #FFFFFF; border: 2px solid #E9DFC8; border-radius: 20px;
+    padding: 8px 24px;
+  }
+  .wallet-label-row {
+    height: 22px; display: flex; flex-direction: row;
+    justify-content: space-between; align-items: center;
+  }
+  .wallet-label {
+    font-size: 18px; font-weight: 700; letter-spacing: 3px;
+    color: #8A7F63; line-height: 22px;
+  }
+  .wallet-verified {
+    font-size: 18px; font-weight: 700; letter-spacing: 3px;
+    color: #4F46E5; line-height: 22px;
+  }
+  .wallet-address {
+    font-family: "DejaVu Sans Mono", "Liberation Mono", Consolas, monospace;
+    font-size: 31px; font-weight: 600; color: #171735;
+    line-height: 36px; white-space: nowrap; text-align: left;
+  }
+
+  .sentence-panel {
+    position: absolute; left: 64px; top: 608px; width: 896px; height: 312px;
+    background: #EEF0FF; border: 2px solid #D9DCFB; border-radius: 24px;
+    overflow: hidden;
+  }
+  .accent-bar {
+    position: absolute; left: 0; top: 0; width: 10px; height: 312px;
+    background: #6366F1;
+  }
+  .sentence-text { position: absolute; left: 48px; top: 22px; width: 812px; }
+  .sentence-label {
+    font-size: 24px; font-weight: 800; letter-spacing: 3px;
+    color: #4F46E5; line-height: 30px; margin-bottom: 12px;
+  }
+  .sentence {
+    font-size: 36px; font-weight: 600; color: #1B1B3A; line-height: 1.25;
+  }
+  .sentence .line { display: block; white-space: nowrap; }
+  .sentence em { font-style: normal; font-weight: 800; color: #4F46E5; }
+
+  .mrz {
+    position: absolute; left: 64px; top: 940px; width: 896px; height: 44px;
+    background: #171735; border-radius: 12px; text-align: center;
+    font-family: "DejaVu Sans Mono", "Liberation Mono", Consolas, monospace;
+    font-size: 23px; letter-spacing: 2px; color: #FFF3D6; line-height: 44px;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div class="card" aria-hidden="true"></div>
+  <div class="stitch" aria-hidden="true"></div>
+
+  <div class="logo">AQ</div>
+  <div class="title-block">
+    <div class="title">AGENTQUEST PASSPORT</div>
+    <div class="subtitle">Badge holder · Daily check-in proof</div>
+  </div>
+  <div class="header-right">
+    <div class="chain">BNB CHAIN</div>
+    <div class="header-sub">Soulbound badge</div>
+  </div>
+
+  <section class="badge-panel">
+    <div class="ring ring-a"></div>
+    <div class="ring ring-b"></div>
+    <div class="badge-stack">
+      <div class="badge-eyebrow">AGENTQUEST</div>
+      <div class="badge-name">Agent ID Holder</div>
+      <div class="badge-divider"></div>
+      <div class="badge-label">BADGE</div>
+      <div class="badge-id">#1428</div>
+      <div class="badge-footer">Soulbound · Tier 0</div>
+    </div>
+  </section>
+
+  <section class="streak-panel">
+    <div class="streak-label">CHECK-IN STREAK</div>
+    <div class="numeral-row">
+      <div class="numeral" id="streakNumeral">—</div>
+      <div class="unit" id="streakUnit">—</div>
+    </div>
+    <div class="streak-divider"></div>
+    <div class="streak-row">
+      <div class="row-label">Total check-ins</div>
+      <div class="total-value" id="totalValue">—</div>
+    </div>
+    <div class="streak-row">
+      <div class="row-label">Checked in today</div>
+      <div class="pill" id="todayPill">—</div>
+    </div>
+  </section>
+
+  <section class="wallet-panel">
+    <div class="wallet-label-row">
+      <div class="wallet-label">WALLET HOLDER</div>
+      <div class="wallet-verified">OWNER VERIFIED</div>
+    </div>
+    <div class="wallet-address">0x65Ee615B3baFC7D6f705534E88C5FB31a63cB0A1</div>
+  </section>
+
+  <section class="sentence-panel">
+    <div class="accent-bar"></div>
+    <div class="sentence-text">
+      <div class="sentence-label">GROWTH IDEA · FIRST MOVE THIS WEEK</div>
+      <p class="sentence"><span class="line">Ship a <em>one-tap passport share card</em> this</span><span class="line">week that auto-fills badge ID and streak</span><span class="line">for X and Telegram, then pin the <em>best 10</em></span><span class="line">daily to pull new Agent ID holders into</span><span class="line">minting and checking in.</span></p>
+    </div>
+  </section>
+
+  <div class="mrz">AGENTQUEST&lt;&lt;&lt;PASSPORT&lt;&lt;&lt;BADGE&lt;1428&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+
+<script>
+// ===== EDIT ONLY HERE — parent updates from a fresh eth_call before every render =====
+const STREAK_STATE = { streak: 1, total: 1, checkedInToday: false, asOfUtcDay: "2026-12-08" };
+// =====================================================================================
+(function () {
+  var numeral = document.getElementById("streakNumeral");
+  var unit = document.getElementById("streakUnit");
+  var total = document.getElementById("totalValue");
+  var pill = document.getElementById("todayPill");
+  numeral.textContent = String(STREAK_STATE.streak);
+  unit.textContent = STREAK_STATE.streak === 1 ? "DAY" : "DAYS";
+  total.textContent = String(STREAK_STATE.total);
+  if (STREAK_STATE.checkedInToday) {
+    pill.textContent = "YES";
+    pill.style.background = "#DCFCE7";
+    pill.style.color = "#15803D";
+  } else {
+    pill.textContent = "NOT YET";
+    pill.style.background = "#FEF3C7";
+    pill.style.color = "#92400E";
+  }
+})();
+</script>
+</body>
+</html>
